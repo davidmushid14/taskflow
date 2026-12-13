@@ -34,4 +34,8 @@ def test_list_tasks_empty(capsys):
     taskflow.list_tasks()
     captured = capsys.readouterr()
     assert "Aucune tâche" in captured.out
-    
+
+def test_delete_task():
+    taskflow.add_task("À supprimer")
+    taskflow.delete_task(1)
+    assert taskflow.load_tasks() == []
