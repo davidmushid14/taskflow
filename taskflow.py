@@ -43,6 +43,15 @@ def complete_task(task_id):
             return
     print(f"Tâche {task_id} introuvable.")
 
+def delete_task(task_id):
+    tasks = load_tasks()
+    new_tasks = [t for t in tasks if t["id"] != task_id]
+    if len(new_tasks) == len(tasks):
+        print(f"Tâche {task_id} introuvable.")
+        return
+    save_tasks(new_tasks)
+    print(f"Tâche {task_id} supprimée.")
+
 
 def main():
     if len(sys.argv) < 2:
@@ -55,6 +64,8 @@ def main():
         list_tasks()
     elif command == "done" and len(sys.argv) >= 3:
         complete_task(int(sys.argv[2]))
+    elif command == "delete" and len(sys.argv) >= 3:
+        delete_task(int(sys.argv[2]))
     else:
         print("Commande inconnue.")
 
